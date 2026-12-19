@@ -5,11 +5,11 @@ function add(parent,tag,text,cls,href){
 }
 function render(){
  const b=books.find(x=>'#'+x.slug===location.hash);
- document.title=b?b.title+' · Apocrypha Ø':'Apocrypha Ø';
+ document.title=b?b.title+' · APOCRYPHA NULL':'APOCRYPHA NULL';
  main.textContent='';
  if(!b){
  const intro=add(main,'div','','intro');intro.append(document.getElementById('seal').content.cloneNode(true));
- add(intro,'h1','Apocrypha Ø');add(intro,'div','Apocrypha Null','cap');
+ add(intro,'h1','APOCRYPHA Ø');add(intro,'div','APOCRYPHA NULL','cap');
  const bar=add(main,'div','','bar cap');add(bar,'span','Catalogue');add(bar,'span',String(books.length).padStart(2,'0')+(books.length===1?' entry':' entries'));
  books.forEach((x,i)=>{const row=add(main,'a','','row','#'+x.slug);add(row,'small',String(i+1).padStart(3,'0'));const label=add(row,'div');add(label,'h2',x.title);add(label,'em',x.subtitle);add(row,'span','→','arrow')})
  }else{
