@@ -57,30 +57,4 @@ button{border:1px solid var(--line);background:none;padding:10px 14px;cursor:poi
 <path d="M-64 64L64-64" stroke-width="4"/>
 </g></svg></template>
 <script id="catalog" type="application/json">[{"slug":"liber-liminis","title":"Liber Liminis","subtitle":"The Book of the Threshold","verse":true,"lines":["Before the first Distinction, all was neither Seen nor Unseen, for none existed to behold them.","And from the first Witness the first Division emerged, and all which was beheld became separate from that which was not.","And the Seen rejoiced in its manifestation, knowing neither what it had cast aside, nor what was sacrificed to bring it forth.","Thus came the first name, and with that first name came all which could not be named.","Thus came the first life, and with that first life came all which could not live.","And the Witness called this creation.","And those thereafter called it divine.","But the Unseen was not diminished by their naming.","For that which is not beheld is not thereby Void.","And from beyond that first Distinction, something had beheld the Witness.","And the Witness knew terror through closed eyes, so that all which is Seen persists only as a lingering shadow of what it once looked upon."]}]</script>
-<script>
-const books=JSON.parse(document.getElementById('catalog').textContent),main=document.getElementById('main');
-function add(parent,tag,text,cls,href){
- const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;if(href)el.href=href;parent.append(el);return el
-}
-function render(){
- const b=books.find(x=>'#'+x.slug===location.hash);
- document.title=b?b.title+' · Apocrypha Ø':'Apocrypha Ø';
- main.textContent='';
- if(!b){
- const intro=add(main,'div','','intro');intro.append(document.getElementById('seal').content.cloneNode(true));
- add(intro,'h1','Apocrypha Ø');add(intro,'div','Apocrypha Null','cap');
- const bar=add(main,'div','','bar cap');add(bar,'span','Catalogue');add(bar,'span',String(books.length).padStart(2,'0')+(books.length===1?' entry':' entries'));
- books.forEach((x,i)=>{const row=add(main,'a','','row','#'+x.slug);add(row,'small',String(i+1).padStart(3,'0'));const label=add(row,'div');add(label,'h2',x.title);add(label,'em',x.subtitle);add(row,'span','→','arrow')})
- }else{
- const a=add(main,'article'),bar=add(a,'div','','bar cap');add(bar,'a','← Index','','#');
- const font=add(bar,'button','Larger text');
- const head=add(a,'div','','intro');add(head,'small','№ '+String(books.indexOf(b)+1).padStart(3,'0'));add(head,'h1',b.title);add(head,'em',b.subtitle);
- const copy=add(a,'div','','copy');font.onclick=()=>{font.textContent=copy.classList.toggle('large')?'Standard text':'Larger text'};
- b.lines.forEach((line,i)=>{const p=add(copy,'p');if(b.verse){p.className='verse';add(p,'small',String(i+1).padStart(2,'0'))}add(p,'span',line)});
- add(add(a,'div','','end cap'),'a','Return to index','','#')
- }
- const title=main.querySelector('h1');title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0)
-}
-document.querySelector('footer a:last-child').onclick=e=>{e.preventDefault();window.scrollTo(0,0);document.querySelector('header a').focus()};
-window.addEventListener('hashchange',render);render()
-</script></html>
+<script src="./reader.js"></script></html>
