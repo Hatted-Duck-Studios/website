@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Apocrypha Ø</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;background:#101013;color:#e5dfd4;--gold:#c3ac80;--line:#494233}
+body{margin:auto;width:min(90%,960px);font:20px/1.7 Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 200px,#26232955,transparent 55%)}
+a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+header,footer,.cap,small,button{font:12px/1.55 'Courier New',monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+header,footer,.bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:24px 0;border-bottom:1px solid var(--line)}
+header a{font:22px Georgia;letter-spacing:.16em}
+footer{border-top:1px solid var(--line);border-bottom:0;margin:64px 0 10px;color:#ada89f}
+main{min-height:68vh}
+.intro{text-align:center;padding:22px 0 62px}
+svg{display:block;margin:auto;width:min(100%,620px)}
+h1:focus{outline:none}h1,h2{font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(25px,6.8vw,75px);letter-spacing:.13em;text-indent:.13em;text-transform:uppercase}
+.intro .cap{margin:19px 0 0;letter-spacing:.4em}
+.bar{padding:12px 0}
+.row{display:grid;grid-template-columns:13% 1fr auto;align-items:center;gap:12px;border-top:1px solid var(--line);padding:30px 12px;border-bottom:1px solid var(--line)}
+.row+.row{border-top:0}.row:hover{background:#c8a76309}
+h2{font-size:clamp(27px,4vw,42px);letter-spacing:.02em}
+em{display:block;font-size:18px;color:#bdb6a9;margin-top:4px}
+.arrow{font-size:26px;color:var(--gold)}
+a:hover,button:hover{color:#f7db9f}
+article{max-width:700px;margin:auto;padding-top:26px}
+article .intro{padding:52px 0 38px;border-bottom:1px solid var(--line)}
+article h1{font-size:clamp(27px,6vw,55px);letter-spacing:.08em;margin:12px 0}
+button{border:1px solid var(--line);background:none;padding:10px 14px;cursor:pointer}
+.copy{padding:16px 0 36px;font-size:clamp(20px,2.4vw,24px);overflow-wrap:anywhere}
+.copy.large{font-size:clamp(25px,3vw,31px)}
+.copy p{white-space:pre-wrap;margin:1.35em 0}
+.verse{display:grid;grid-template-columns:2.5em 1fr}.verse small{padding-top:.7em}
+.end{text-align:center;border-top:1px solid var(--line);padding-top:26px}
+@media(max-width:560px){body{width:89%}header,footer,.cap,small,button{font-size:11px;letter-spacing:.09em}header a{font-size:17px}.intro{padding:40px 0}.row{padding:24px 0;gap:6px}em{font-size:16px}.verse{grid-template-columns:1.8em 1fr}.arrow{font-size:20px}}
+@media print{html,body{background:white;color:black}header,footer,.bar,.end{display:none}.copy p{break-inside:avoid}small,em{color:#555}}
+</style>
+<header><a href="#" aria-label="Apocrypha Null index">A Ø</a><span>Manuscript archive</span></header>
+<main id="main"></main>
+<footer><a href="#">Apocrypha Ø</a><a href="#top">↑ Top</a></footer>
+<template id="seal">
+<svg viewBox="0 0 620 300" fill="none" aria-hidden="true">
+<defs>
+<radialGradient id="light"><stop offset=".42" stop-color="#dfbc7f" stop-opacity=".7"/><stop offset=".48" stop-color="#ae915a" stop-opacity=".22"/><stop offset="1" stop-color="#ad8757" stop-opacity="0"/></radialGradient>
+<linearGradient id="edge" x2=".3" y2="1"><stop stop-color="#ffe7ae"/><stop offset=".48" stop-color="#917958"/><stop offset="1" stop-color="#372f28"/></linearGradient>
+<pattern id="stars" width="131" height="79" patternUnits="userSpaceOnUse"><path stroke="#c4ab7a" stroke-linecap="round" d="M4 21h.5M65 27h.1M104 69h.3M42 57h.1M108 17h.2"/></pattern>
+</defs>
+<rect width="620" height="300" fill="url(#stars)" opacity=".5"/>
+<g transform="translate(310 150)" stroke="#baa883" stroke-width="1.65">
+<circle r="144" fill="url(#light)" opacity=".17" stroke="none"/>
+<circle r="124" stroke-dasharray="2 13.58" opacity=".78"/>
+<circle r="95"/><circle r="72"/>
+<path d="M-135 0H-103M103 0H135M0-135V-103M0 103V135" stroke-width="2.4"/>
+<path d="M-64 64L64-64" stroke-width="4"/>
+</g></svg></template>
+<script id="catalog" type="application/json">[{"slug":"liber-liminis","title":"Liber Liminis","subtitle":"The Book of the Threshold","verse":true,"lines":["Before the first Distinction, all was neither Seen nor Unseen, for none existed to behold them.","And from the first Witness the first Division emerged, and all which was beheld became separate from that which was not.","And the Seen rejoiced in its manifestation, knowing neither what it had cast aside, nor what was sacrificed to bring it forth.","Thus came the first name, and with that first name came all which could not be named.","Thus came the first life, and with that first life came all which could not live.","And the Witness called this creation.","And those thereafter called it divine.","But the Unseen was not diminished by their naming.","For that which is not beheld is not thereby Void.","And from beyond that first Distinction, something had beheld the Witness.","And the Witness knew terror through closed eyes, so that all which is Seen persists only as a lingering shadow of what it once looked upon."]}]</script>
+<script>
+const books=JSON.parse(document.getElementById('catalog').textContent),main=document.getElementById('main');
+function add(parent,tag,text,cls,href){
+ const el=document.createElement(tag);if(cls)el.className=cls;if(text)el.textContent=text;if(href)el.href=href;parent.append(el);return el
+}
+function render(){
+ const b=books.find(x=>'#'+x.slug===location.hash);
+ document.title=b?b.title+' · Apocrypha Ø':'Apocrypha Ø';
+ main.textContent='';
+ if(!b){
+ const intro=add(main,'div','','intro');intro.append(document.getElementById('seal').content.cloneNode(true));
+ add(intro,'h1','Apocrypha Ø');add(intro,'div','Apocrypha Null','cap');
+ const bar=add(main,'div','','bar cap');add(bar,'span','Catalogue');add(bar,'span',String(books.length).padStart(2,'0')+(books.length===1?' entry':' entries'));
+ books.forEach((x,i)=>{const row=add(main,'a','','row','#'+x.slug);add(row,'small',String(i+1).padStart(3,'0'));const label=add(row,'div');add(label,'h2',x.title);add(label,'em',x.subtitle);add(row,'span','→','arrow')})
+ }else{
+ const a=add(main,'article'),bar=add(a,'div','','bar cap');add(bar,'a','← Index','','#');
+ const font=add(bar,'button','Larger text');
+ const head=add(a,'div','','intro');add(head,'small','№ '+String(books.indexOf(b)+1).padStart(3,'0'));add(head,'h1',b.title);add(head,'em',b.subtitle);
+ const copy=add(a,'div','','copy');font.onclick=()=>{font.textContent=copy.classList.toggle('large')?'Standard text':'Larger text'};
+ b.lines.forEach((line,i)=>{const p=add(copy,'p');if(b.verse){p.className='verse';add(p,'small',String(i+1).padStart(2,'0'))}add(p,'span',line)});
+ add(add(a,'div','','end cap'),'a','Return to index','','#')
+ }
+ const title=main.querySelector('h1');title.tabIndex=-1;title.focus({preventScroll:true});window.scrollTo(0,0)
+}
+document.querySelector('footer a:last-child').onclick=e=>{e.preventDefault();window.scrollTo(0,0);document.querySelector('header a').focus()};
+window.addEventListener('hashchange',render);render()
+</script></html>
