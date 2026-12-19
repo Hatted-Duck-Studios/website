@@ -1,7 +1,8 @@
 (() => {
   if (!['/press-kit','/press-kit/'].includes(location.pathname)) return;
   const page = document.getElementById('lost');
-  page.replaceChildren(document.getElementById('missing').content.cloneNode(true));
+  page.textContent = '';
+  page.appendChild(document.getElementById('missing').content.cloneNode(true));
   page.className = '';
   const zero = document.getElementById('zero');
   zero.onclick = () => {
